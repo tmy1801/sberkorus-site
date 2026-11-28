@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Решения СберКорус для электронного документооборота и цифрового обмена данными.">
+  <title>СберКорус — электронный документооборот для бизнеса</title>
+
+  <!-- Яндекс Метрика: замените XXXXXXXX на номер счётчика из кабинета Метрики -->
+  <!--
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date(); for (var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(XXXXXXXX, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+  </script>
+  -->
+
+  <!-- Google Analytics 4: замените G-XXXXXXXXXX на Measurement ID -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <style>
+    :root {
+      --green:#168b58; --green-dark:#087447; --mint:#eaf6f0;
+      --ink:#172b3b; --muted:#667782; --line:#e4ebe8; --pale:#f4f8fa;
+      --white:#fff; --shadow:0 12px 32px rgba(24,55,43,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:800;font-size:21px;letter-spacing:-.7px;color:#245a50;display:flex;align-items:center;gap:9px}
+    .brand-mark{width:28px;height:28px;border:3px solid #21a66e;border-radius:50%;display:inline-grid;place-items:center;color:#21a66e;font-size:16px}
+    .navlinks{display:flex;gap:30px;color:#687b75;font-size:14px}
+    .navlinks a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:white;border:0;border-radius:9px;padding:13px 20px;font-weight:700;font-size:15px;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .btn.secondary{background:#fff;color:var(--green);border:1px solid #b9ddca}
+    .hero{background:linear-gradient(115deg,#e9f6ef 0%,#f2faf6 70%,#e5f2ec 100%);padding:72px 0 66px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:42px}
+    .eyebrow{display:inline-block;background:#d3eee0;color:#087447;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;margin-bottom:16px}
+    h1{font-size:clamp(34px,4.2vw,54px);line-height:1.1;letter-spacing:-1.6px;margin:0 0 20px;max-width:680px}
+    .hero p{font-size:18px;color:#425b57;max-width:620px;margin:0 0 27px}
+    .hero-note{color:#71867e;font-size:13px;margin-top:12px}
+    .hero-art{background:#fff;border:1px solid #dcece3;border-radius:24px;padding:24px;box-shadow:var(--shadow);transform:rotate(1deg)}
+    .art-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-weight:700}
+    .art-pill{background:#e8f6ef;color:#168b58;border-radius:30px;padding:5px 10px;font-size:11px}
+    .doc{border:1px solid #e6eeea;border-radius:12px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px}
+    .doc-icon{width:38px;height:38px;border-radius:10px;background:#e8f6ef;display:grid;place-items:center;color:#168b58;font-weight:800}
+    .doc small{display:block;color:#80908a;margin-top:2px}
+    .doc-status{margin-left:auto;color:#168b58;font-size:12px;font-weight:700}
+    section{padding:68px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 34px}
+    h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 12px;letter-spacing:-.7px}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{border:1px solid var(--line);border-radius:15px;padding:22px;background:#fff;box-shadow:0 4px 15px rgba(20,50,40,.035)}
+    .card-icon{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:20px;font-weight:800;margin-bottom:17px}
+    .card h3{font-size:17px;margin:0 0 7px}
+    .card p{font-size:14px;color:var(--muted);margin:0}
+    .audience{background:var(--pale)}
+    .audience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .audience-item{display:flex;gap:15px;align-items:flex-start;background:#fff;border:1px solid #e9eff2;border-radius:13px;padding:20px}
+    .audience-item .card-icon{flex:0 0 44px;margin:0}
+    .audience-item h3{font-size:16px;margin:0 0 5px}
+    .audience-item p{font-size:13px;color:var(--muted);margin:0}
+    .benefits{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}
+    .benefit-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+    .benefit{display:flex;gap:12px;margin:13px 0;color:#42545e}
+    .check{color:var(--green);font-weight:900}
+    .quote{font-size:23px;line-height:1.35;font-weight:700}
+    .cta{background:#e6f4ed;text-align:center;padding:56px 20px;border-radius:20px}
+    .cta p{color:#5d746b;margin:8px auto 22px}
+    .form-section{background:#f7faf8}
+    .form-wrap{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+    input,select,textarea{width:100%;border:1px solid #d8e3dd;border-radius:9px;padding:13px;font:inherit;color:var(--ink);background:#fff}
+    input:focus,select:focus,textarea:focus{outline:2px solid #b5e3ca;border-color:var(--green)}
+    .field{margin-bottom:16px}
+    .full{grid-column:1/-1}
+    .consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px;margin:4px 0 20px}
+    .consent input{width:auto;margin-top:3px}
+    .form-message{display:none;margin-top:14px;padding:12px;border-radius:9px;background:#eaf6f0;color:#087447;font-size:14px}
+    footer{background:#17384b;color:#eaf2f4;padding:30px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    footer .brand{color:#fff} footer .navlinks{color:#d2e0e4}
+    .fine{font-size:12px;color:#a9c0c7;margin-top:18px}
+    @media(max-width:850px){.hero-grid,.benefits{grid-template-columns:1fr}.hero-art{max-width:560px}.cards{grid-template-columns:repeat(2,1fr)}.audience-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.wrap{width:min(100% - 28px,1120px)}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:13px 0}.navlinks{gap:15px;font-size:12px}.nav .btn{display:none}.hero{padding:48px 0}.hero p{font-size:16px}section{padding:48px 0}.cards{grid-template-columns:1fr}.form-wrap{padding:22px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.footer-row{align-items:flex-start;flex-direction:column}.quote{font-size:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">С</span> СБЕРКОРУС</a>
+    <nav class="navlinks" aria-label="Основная навигация">
+      <a href="#products">Продукты</a><a href="#audience">Для кого</a><a href="#benefits">Преимущества</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="#request" data-analytics="header_cta">Оставить заявку</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">ЦИФРОВЫЕ РЕШЕНИЯ ДЛЯ БИЗНЕСА</span>
+        <h1>Все решения для электронного документооборота в одном месте</h1>
+        <p>Объедините обмен документами, данными и перевозочными документами в рабочих процессах вашей компании.</p>
+        <a class="btn" href="#request" data-analytics="hero_cta">Подобрать решение <span>→</span></a>
+        <div class="hero-note">Для разных задач и отраслей бизнеса</div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация электронного документооборота">
+        <div class="art-top"><span>Документы компании</span><span class="art-pill">Онлайн</span></div>
+        <div class="doc"><div class="doc-icon">ЭДО</div><div><b>Договор поставки</b><small>Документ подписан</small></div><span class="doc-status">✓ Готово</span></div>
+        <div class="doc"><div class="doc-icon">EDI</div><div><b>Заказ поставщику</b><small>Обмен данными</small></div><span class="doc-status">↗ Отправлен</span></div>
+        <div class="doc"><div class="doc-icon">ТЭД</div><div><b>Транспортная накладная</b><small>Электронный документ</small></div><span class="doc-status">✓ Готово</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head"><h2>Что изменится в работе?</h2><p>Инструменты, которые помогают упростить обмен документами и данными.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">▤</div><h3>ЭДО</h3><p>Обмен юридически значимыми документами с контрагентами.</p></article>
+        <article class="card"><div class="card-icon">↻</div><h3>EDI</h3><p>Обмен коммерческими данными между торговыми партнёрами.</p></article>
+        <article class="card"><div class="card-icon">⇄</div><h3>Транспортный ЭДО</h3><p>Электронные перевозочные документы и логистические процессы.</p></article>
+        <article class="card"><div class="card-icon">▣</div><h3>Отчётность</h3><p>Подготовка и отправка отчётных документов.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience" id="audience">
+    <div class="wrap">
+      <div class="section-head"><h2>Для кого подходит СберКорус</h2><p>Решения для компаний с разными бизнес-процессами.</p></div>
+      <div class="audience-grid">
+        <article class="audience-item"><div class="card-icon">▣</div><div><h3>Торговля и поставщики</h3><p>Заказы и документы с контрагентами.</p></div></article>
+        <article class="audience-item"><div class="card-icon">⇄</div><div><h3>Логистика</h3><p>Электронные перевозочные документы.</p></div></article>
+        <article class="audience-item"><div class="card-icon">▥</div><div><h3>Малый и средний бизнес</h3><p>Документооборот и отчётность.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits">
+    <div class="wrap benefits">
+      <div><span class="eyebrow">ПРОСТО И УДОБНО</span><div class="quote">Освободите время команды от рутины и сосредоточьтесь на развитии бизнеса.</div></div>
+      <div class="benefit-panel">
+        <h2>Почему это удобно?</h2>
+        <div class="benefit"><span class="check">✓</span><span>Возможность подобрать инструменты под задачи компании.</span></div>
+        <div class="benefit"><span class="check">✓</span><span>Поддержка разных процессов обмена документами.</span></div>
+        <div class="benefit"><span class="check">✓</span><span>Консультация по подходящему решению.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="cta">
+      <h2>Найдите решение для своего бизнеса</h2>
+      <p>Расскажите о задачах компании — обсудим подходящие функции со специалистом.</p>
+      <a class="btn" href="#request" data-analytics="mid_cta">Получить консультацию →</a>
+    </div>
+  </section>
+
+  <section class="form-section" id="request">
+    <div class="wrap">
+      <div class="section-head"><h2>Оставить заявку</h2><p>Заполните форму, чтобы запросить консультацию или демонстрацию решения.</p></div>
+      <div class="form-wrap">
+        <!-- Для реального приёма заявок подключите endpoint формы. Сейчас включён демонстрационный режим. -->
+        <form id="leadForm">
+          <div class="form-grid">
+            <div class="field"><label for="name">Ваше имя *</label><input id="name" name="name" autocomplete="name" required placeholder="Например, Анна"></div>
+            <div class="field"><label for="company">Компания</label><input id="company" name="company" autocomplete="organization" placeholder="Название компании"></div>
+            <div class="field"><label for="email">Рабочая почта *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@company.ru"></div>
+            <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+            <div class="field full"><label for="interest">Что вас интересует?</label>
+              <select id="interest" name="interest"><option>Электронный документооборот (ЭДО)</option><option>EDI</option><option>Транспортный ЭДО</option><option>Отчётность</option><option>Хочу подобрать решение</option></select>
+            </div>
+            <div class="field full"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="3" placeholder="Кратко опишите задачу (необязательно)"></textarea></div>
+          </div>
+          <label class="consent"><input type="checkbox" required> <span>Я согласен(на) на обработку персональных данных в соответствии с политикой конфиденциальности. Для публикации замените этот текст ссылкой на согласие и политику.</span></label>
+          <button class="btn" type="submit">Отправить заявку →</button>
+          <div class="form-message" id="formMessage" role="status">Демонстрационная отправка: форма проверена. Чтобы заявки реально поступали вам, подключите сервис приёма форм или серверный обработчик.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="brand" href="#top"><span class="brand-mark">С</span> СБЕРКОРУС</a>
+      <nav class="navlinks"><a href="#products">Продукты</a><a href="#benefits">Преимущества</a><a href="#request">Оставить заявку</a></nav>
+    </div>
+    <div class="fine">Учебный демонстрационный макет. Не является официальным сайтом СберКорус.</div>
+  </div>
+</footer>
+
+<script>
+  // Отправка событий в обе системы аналитики (после установки счётчиков).
+  const YANDEX_METRIKA_ID = null; // Вставьте числовой ID счётчика вместо null.
+  function trackEvent(name, params = {}) {
+    if (YANDEX_METRIKA_ID && typeof ym === "function") ym(YANDEX_METRIKA_ID, "reachGoal", name, params);
+    if (typeof gtag === "function") gtag("event", name, params);
+  }
+
+  document.querySelectorAll("[data-analytics]").forEach(el => {
+    el.addEventListener("click", () => trackEvent("cta_click", {button: el.dataset.analytics}));
+  });
+
+  document.getElementById("leadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (!this.reportValidity()) return;
+    trackEvent("lead_form_submit", {
+      interest: document.getElementById("interest").value
+    });
+    document.getElementById("formMessage").style.display = "block";
+    this.reset();
+  });
+</script>
+</body>
+</html>
